@@ -13,8 +13,7 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "litquiz"
-# Thay bằng database_id thật khi deploy - xem README (GĐ 7)
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "59465c93-3611-42d1-8b95-d2211b17e12e"
 
 [[durable_objects.bindings]]
 name = "ROOM"

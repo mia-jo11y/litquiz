@@ -110,7 +110,7 @@ test/
 
 ### GĐ 7: Deploy
 - [x] README: tạo D1, chạy migration, đặt secret, `wrangler deploy`
-- [ ] Deploy sau khi được duyệt
+- [x] Deploy sau khi được duyệt
 - [ ] Chơi thử trên điện thoại thật
 - **Xong khi:** người ngoài vào link chơi được.
 

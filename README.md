@@ -106,10 +106,10 @@ Nhập mật khẩu quản trị mạnh khi được hỏi. **Không** ghi mật
 ### 5. Build và deploy
 
 ```powershell
-pnpm deploy
+pnpm run deploy
 ```
 
-*(Lệnh tương đương `pnpm build && wrangler deploy`.)*
+*(Lệnh tương đương `pnpm build && wrangler deploy`. Cần ghi rõ `run` vì `pnpm deploy` là lệnh built-in của pnpm.)*
 
 > **Lưu ý gói Cloudflare Free:** `wrangler.toml` đã cấu hình `new_sqlite_classes = ["Room"]` cho Durable Object (bắt buộc trên gói Free).
 
