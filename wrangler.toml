@@ -1,0 +1,29 @@
+name = "litquiz"
+main = "src/worker/index.ts"
+compatibility_date = "2026-11-01"
+
+# Static assets (build của React). Worker chỉ chạy trước cho /api/*,
+# các đường dẫn còn lại do asset router xử lý (SPA fallback -> index.html).
+[assets]
+directory = "./dist/client"
+not_found_handling = "single-page-application"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "litquiz"
+# Thay bằng database_id thật khi deploy - xem README (GĐ 7)
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
+
+# Mật khẩu admin không nằm trong file này.
+# Local: đặt trong .dev.vars (xem .dev.vars.example)
+# Deploy: wrangler secret put ADMIN_PASSWORD

@@ -1,0 +1,3 @@
+# Sao chép thành .dev.vars để chạy local:
+#   cp .dev.vars.example .dev.vars
+ADMIN_PASSWORD=admin

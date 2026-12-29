@@ -1,0 +1,44 @@
+{
+  "name": "litquiz",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
+  },
+  "scripts": {
+    "predev": "vite build --emptyOutDir",
+    "dev": "concurrently -k -n fe,wrangler -c magenta,cyan \"vite build --watch\" \"wrangler dev\"",
+    "dev:fe": "vite",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.worker.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run",
+    "build": "pnpm typecheck && vite build --emptyOutDir",
+    "deploy": "pnpm build && wrangler deploy",
+    "db:create:local": "wrangler d1 execute litquiz --local --file=./migrations/0001_init.sql",
+    "db:migrate:local": "wrangler d1 migrations apply litquiz --local",
+    "db:migrate:remote": "wrangler d1 migrations apply litquiz --remote",
+    "simulate": "node scripts/simulate.mjs"
+  },
+  "dependencies": {
+    "hono": "^5.0.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@cloudflare/workers-types": "^5.20261225.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}
